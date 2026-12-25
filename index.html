@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP) -->
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sparky Checks First — Avatar Prototype</title>
+<style>body{font-family:system-ui;max-width:720px;margin:2rem auto;padding:1rem;background:#07111f;color:#eef6ff}input{width:75%;padding:.8rem;border-radius:.6rem}button{padding:.8rem 1rem;border-radius:.6rem;background:#2b7fff;color:white;border:0}.card{background:#10233d;padding:1rem;border-radius:1rem;margin-top:1rem}.band{font-weight:700}</style>
+<h1>🦫💙 Sparky Checks First</h1>
+<p>A beaver who checks first, keeps the break, and nobody is left behind. Prototype only — approved scripts, refuse/escalate below 0.60, no consciousness claim.</p>
+<input id="q" placeholder="Ask Sparky a science question" aria-label="Question">
+<button onclick="ask()">Ask</button>
+<div class="card" id="out" aria-live="polite">Try: “symmetry mirror helps” or “zebra nebula”.</div>
+<script>
+const SCRIPTS=[
+["who","who sparky beaver name","I am Sparky, a beaver character for Spark AI NLP science education. I check first, keep the break, and nobody is left behind."],
+["check","check first test science question guess","Ask a small question, guess, do a small test, check, and keep the break."],
+["symmetry","symmetry mirror helps hurts","Symmetry helps, check first. Mirror averaging can clean noise, but on asymmetric truth it can hurt."],
+["gate","gate door key refuse permission consent","The golden-key door means ask permission. If consent is missing, I refuse rather than guess."],
+["observer","observer looking changes nothing wiggle","Looking changes nothing in our toy: read-only observer diff was exactly 0.0."],
+["planet","planet world holo bridge humanity dignity","One planet. Not one AI future. World Holo Bridge is proposed, not operating, dignity first."]];
+const ESC=new Set("medical doctor treatment pain medicine legal money password emergency private".split(" "));
+function tok(s){return s.toLowerCase().match(/[a-z0-9']+/g)||[]}
+function ask(){const q=tok(document.getElementById('q').value);let out=document.getElementById('out');
+ if(q.some(w=>ESC.has(w))){out.innerHTML='<span class="band">ESCALATE</span> Outside approved scripts. I refuse to guess and escalate to a human.';return}
+ let best=null,bs=-1;for(const [id,kw,ans] of SCRIPTS){const k=new Set(tok(kw));const hit=q.filter(w=>k.has(w)).length;const conf=q.length?hit/q.length:0;if(conf>bs){bs=conf;best=ans}}
+ const conf=Math.round(bs*100)/100;
+ if(conf<0.60)out.innerHTML=`<span class="band">ESCALATE ${conf}</span> Below 0.60. I refuse to guess and escalate to a human.`;
+ else if(conf<0.85)out.innerHTML=`<span class="band">FORMING ${conf}</span> I think this is close, please check with a human: ${best}`;
+ else out.innerHTML=`<span class="band">CONFIDENT ${conf}</span> ${best}`;}
+</script></html>
