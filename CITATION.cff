@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Sparky Checks First Avatar"
+type: software
+authors:
+  - family-names: "Brisson"
+    given-names: "Jean-François"
+    orcid: "https://orcid.org/0009-0000-9778-5374"
+    affiliation: "Spark AI NLP, Fredericton, New Brunswick, Canada"
+repository-code: "https://github.com/sparkainlp-x/sparky-checks-first-avatar"
+version: "1.0.0"
+license: AGPL-3.0-only
+abstract: "A beaver who checks first, keeps the break, and nobody is left behind. Classical toy prototype avatar answering only from approved scripts with confidence gating; no consciousness, medical, therapeutic or learning-outcome claim. Zero external replication; untested with learners. Zero external replication so far."
+keywords:
+  - "avatar"
+  - "confidence gating"
+  - "approved scripts"
+  - "classical toy"
+  - "zero external replication"
