@@ -1,0 +1,30 @@
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "affiliation": "Spark AI NLP, Fredericton, New Brunswick, Canada",
+      "name": "Brisson, Jean-Fran\u00e7ois",
+      "orcid": "0009-0000-9778-5374"
+    }
+  ],
+  "description": "<p>A beaver who checks first, keeps the break, and nobody is left behind. Classical toy prototype avatar answering only from approved scripts with confidence gating; no consciousness, medical, therapeutic or learning-outcome claim. Zero external replication; untested with learners. Zero external replication so far.</p>",
+  "keywords": [
+    "avatar",
+    "confidence gating",
+    "approved scripts",
+    "classical toy",
+    "zero external replication"
+  ],
+  "language": "eng",
+  "license": "AGPL-3.0-only",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sparkainlp-x/sparky-checks-first-avatar",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "title": "Sparky Checks First Avatar",
+  "upload_type": "software",
+  "version": "1.0.0"
+}
